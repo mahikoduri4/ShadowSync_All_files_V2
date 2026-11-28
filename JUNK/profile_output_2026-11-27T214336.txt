@@ -1,0 +1,28 @@
+Timer unit: 1e-07 s
+
+Total time: 65.5386 s
+File: c:\Users\mahik\Documents_Local\Senior_Design_Local\cleaned_files\main_file.py
+Function: run_detection_loop at line 215
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   215                                           @profile
+   216                                           def run_detection_loop(camera, projector, reference, roi, inverse):
+   217         1  139603676.0  1.4e+08     21.3      wait_for_enter(camera, 'Place the external object in the projection. Press Enter to begin; X exits.')
+   218        25        335.0     13.4      0.0      while True:
+   219                                                   # Restore the unmasked pattern BEFORE every measurement. Otherwise
+   220                                                   # the previous EBF mask would be detected as another changed object.
+   221        25  233446554.0 9.34e+06     35.6          projector.restore_checkerboard() # runs slow. Oppertunity to speed up?
+   222        25   40797309.0 1.63e+06      6.2          settle_camera(camera, CAMERA_SETTLE_SECONDS) # runs slow. Oppertunity to speed up?
+   223        24    4953316.0 206388.2      0.8          live = read_grayscale(camera)
+   224        24    4262409.0 177600.4      0.7          live, difference, results, segmented, annotated = detect_objects(reference, live, roi, inverse)
+   225        24  231960326.0 9.67e+06     35.4          projector_mask = apply_detected_regions(projector, segmented, inverse) # runs slow. Oppertunity to speed up?
+   226        24     359187.0  14966.1      0.1          show_camera(annotated)
+   227        24        541.0     22.5      0.0          if WRITE_LOOP_PICTURES_TO_DISK:    
+   228                                                       print(f"Detected {results['number_of_objects']} changed regions")
+   229                                                       save_cycle(live,difference,results,segmented,annotated,projector_mask)
+   230        24       1508.0     62.8      0.0          deadline = time.monotonic()+DIM_HOLD_SECONDS
+   231        24        522.0     21.8      0.0          while time.monotonic() < deadline:
+   232                                                       poll_exit(25)
+
+ 65.54 seconds - c:\Users\mahik\Documents_Local\Senior_Design_Local\cleaned_files\main_file.py:215 - run_detection_loop

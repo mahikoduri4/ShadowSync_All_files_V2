@@ -1,0 +1,15 @@
+# DLPC754x EBF Samples — Python dependencies
+# Windows only (requires WinUSB driver and .NET runtime)
+#
+# Install with:
+#   pip install -r requirements.txt
+#
+# NOTE: pythonnet>=3.0.0 requires Python 3.8 or newer.
+#       If you are on Python 3.7, replace the pythonnet line with:
+#           pythonnet==2.5.2
+
+# Python bridge to the bundled .NET DLPComposer DLLs
+pythonnet>=3.0.0
+
+# Array math and fixed-point conversions used by blend_map_gen / blend_map_luts
+numpy>=1.21.0
